@@ -1,0 +1,18 @@
+# data & runtime state (re-create with `python -m dbpro.data.archive`)
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+reports/report_run.log
+reports/backtest_20*.json
+.env
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
