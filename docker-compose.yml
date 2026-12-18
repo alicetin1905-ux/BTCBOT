@@ -1,0 +1,32 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRADING_MODE: paper
+      STATIC_DIR: /app/static
+      DBP_CONFIG: /app/config/strategy.yaml
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/dbpro.sqlite}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data            # DB + historical klines
+      - ./reports:/app/reports      # backtest reports shown in the dashboard
+      - ./config:/app/config:ro
+
+  # Optional: `docker compose --profile postgres up -d` and set
+  # DATABASE_URL=postgresql+psycopg://dbp:dbp@postgres:5432/dbp in .env
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dbp
+      POSTGRES_PASSWORD: dbp
+      POSTGRES_DB: dbp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
